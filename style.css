@@ -1,4 +1,5 @@
 
+/* GENERAL */
 * {
     margin: 0;
     padding: 0;
@@ -16,10 +17,17 @@ body {
     display: none !important;
 }
 
-/* LOGIN AND REGISTER */
+/* WELCOME, LOGIN AND REGISTER PAGES */
 .auth-page {
-    background: linear-gradient(135deg, #14532d, #22c55e);
     min-height: 100vh;
+    width: 100%;
+    background:
+        linear-gradient(rgba(20,83,45,.82), rgba(20,83,45,.82)),
+        url("https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1200");
+
+    background-size: cover;
+    background-position: center;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -29,66 +37,148 @@ body {
 .auth-box {
     background: white;
     width: 100%;
-    max-width: 400px;
-    padding: 35px 25px;
+    max-width: 420px;
+    padding: 35px 28px;
     border-radius: 18px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    box-shadow: 0 5px 25px rgba(0,0,0,.2);
+    animation: fadeIn .4s ease;
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOGO */
 .logo {
-    font-size: 55px;
-    margin-bottom: 10px;
+    width: 100px;
+    height: 100px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    margin: 0 auto 20px;
 }
 
 .auth-box h2 {
     color: #14532d;
-    margin-bottom: 10px;
+    font-size: 27px;
+    margin-bottom: 12px;
 }
 
-.auth-box p {
+.auth-box > p {
     color: #64748b;
+    line-height: 1.6;
     margin-bottom: 20px;
 }
 
+/* INPUTS */
 .auth-box input {
     width: 100%;
     padding: 14px;
     margin-bottom: 15px;
-    border: 1px solid #ccc;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
+    outline: none;
     font-size: 15px;
 }
 
-.auth-box button {
+.auth-box input:focus {
+    border-color: #16a34a;
+}
+
+/* PASSWORD SHOW AND HIDE */
+.password-wrapper {
+    position: relative;
     width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: none !important;
+    color: #15803d !important;
+    width: auto !important;
+    padding: 5px !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+.password-hint {
+    display: block;
+    text-align: left;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: -8px 0 12px;
+}
+
+/* BUTTONS */
+.auth-box button[type="submit"],
+#welcomePage button {
+    width: 100%;
+    padding: 14px;
     background: #15803d;
     color: white;
     border: none;
-    padding: 14px;
     border-radius: 8px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: .3s;
 }
 
-.auth-box button:hover {
+.auth-box button[type="submit"]:hover,
+#welcomePage button:hover {
     background: #14532d;
 }
 
+/* LINKS */
 .switch {
-    margin-top: 20px;
     font-size: 14px;
+    color: #64748b;
+    margin-top: 18px;
 }
 
 .switch a {
     color: #15803d;
-    font-weight: bold;
     text-decoration: none;
+    font-weight: bold;
 }
 
+.tagline {
+    color: #166534 !important;
+    font-weight: bold;
+    margin-top: 22px !important;
+    font-size: 13px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 20px;
+    margin-bottom: 0 !important;
+}
+
+/* MESSAGE */
 .message {
-    margin-top: 15px;
     font-size: 14px;
+    font-weight: bold;
+    margin-top: 12px;
 }
 
 /* HEADER */
@@ -116,20 +206,20 @@ nav a {
     text-decoration: none;
     margin: 10px;
     font-weight: bold;
+    display: inline-block;
 }
 
-.login-link {
-    background: white;
-    color: #166534;
-    padding: 9px 15px;
-    border-radius: 7px;
+nav a:hover {
+    color: #bbf7d0;
 }
 
 /* HERO */
 .hero {
     background:
-    linear-gradient(rgba(20,83,45,.85),rgba(34,197,94,.75)),
-    url("https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1200");
+        linear-gradient(rgba(20,83,45,.85),
+        rgba(34,197,94,.75)),
+        url("https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1200");
+
     background-size: cover;
     background-position: center;
     color: white;
@@ -174,15 +264,17 @@ section h2 {
     margin-bottom: 35px;
 }
 
-/* CARDS */
+/* CATEGORY GRID */
 .container {
     max-width: 1100px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
     gap: 25px;
 }
 
+/* CARDS */
 .card {
     background: white;
     border-radius: 15px;
@@ -225,6 +317,10 @@ section h2 {
     cursor: pointer;
 }
 
+.card button:hover {
+    background: #14532d;
+}
+
 /* ABOUT */
 #about {
     background: white;
@@ -241,7 +337,7 @@ footer {
     line-height: 1.8;
 }
 
-/* MODAL */
+/* POPUP MODAL */
 .modal {
     display: none;
     position: fixed;
@@ -273,12 +369,14 @@ footer {
         transform: scale(.8);
         opacity: 0;
     }
+
     to {
         transform: scale(1);
         opacity: 1;
     }
 }
 
+/* CLOSE BUTTON */
 .close {
     position: absolute;
     right: 18px;
@@ -297,6 +395,7 @@ footer {
     padding: 0 25px;
 }
 
+/* INSTRUCTIONS */
 .tip {
     display: flex;
     align-items: center;
@@ -324,14 +423,14 @@ footer {
     line-height: 1.5;
 }
 
-/* MOBILE */
-@media(max-width:600px) {
+/* MOBILE RESPONSIVE */
+@media(max-width: 600px) {
+
     .hero h2 {
         font-size: 27px;
     }
 
     nav a {
-        display: inline-block;
         margin: 7px;
         font-size: 13px;
     }
@@ -343,4 +442,9 @@ footer {
     .modal-content {
         padding: 20px;
     }
-}
+
+    .auth-box {
+        padding: 28px 20px;
+    }
+    }
+        
